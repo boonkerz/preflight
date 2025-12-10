@@ -1,18 +1,17 @@
 <?php
 
-namespace EuerVendor\PdfPreflight;
+namespace Boonkerz\PdfPreflight;
 
 class FontInfo
 {
     public function __construct(
         public string $name,
         public string $type,
-        public ?string $encoding,
+        public null|string $encoding,
         public bool $embedded,
         public bool $subset,
         public bool $unicode,
-        public ?int $obj = null,
-        public ?int $gen = null
-    ) {
-    }
+        public null|int $obj = null,
+        public null|int $gen = null,
+    ) {}
 }

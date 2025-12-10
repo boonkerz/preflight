@@ -1,11 +1,11 @@
 <?php
 
-namespace EuerVendor\PdfPreflight\Tests;
+namespace Boonkerz\PdfPreflight\Tests;
 
-use EuerVendor\PdfPreflight\PreflightConfig;
-use EuerVendor\PdfPreflight\PreflightService;
-use EuerVendor\PdfPreflight\ProcessResult;
-use EuerVendor\PdfPreflight\ProcessRunnerInterface;
+use Boonkerz\PdfPreflight\PreflightConfig;
+use Boonkerz\PdfPreflight\PreflightService;
+use Boonkerz\PdfPreflight\ProcessResult;
+use Boonkerz\PdfPreflight\ProcessRunnerInterface;
 use PHPUnit\Framework\TestCase;
 
 class PreflightServiceTest extends TestCase
@@ -50,16 +50,21 @@ class PreflightServiceTest extends TestCase
         file_put_contents($tmp, '%PDF-FAKE');
 
         $pdffontsOutput = <<<TXT
-name                                 type              encoding         emb sub uni object ID
------------------------------------- ----------------- ---------------- --- --- --- ---------
-Helvetica                            Type 1            Standard         no  no  no       12  0
-OpenSans                             TrueType          WinAnsi          yes yes yes      13  0
-TXT;
+        name                                 type              encoding         emb sub uni object ID
+        ------------------------------------ ----------------- ---------------- --- --- --- ---------
+        Helvetica                            Type 1            Standard         no  no  no       12  0
+        OpenSans                             TrueType          WinAnsi          yes yes yes      13  0
+        TXT;
 
         $runner = new FakeProcessRunner([
             'pdfinfo ' . $tmp => new ProcessResult(['pdfinfo', $tmp], 'ok', '', 0),
             'pdffonts ' . $tmp => new ProcessResult(['pdffonts', $tmp], $pdffontsOutput, '', 0),
-            'pdfcpu info -u mm -pages 1- ' . $tmp => new ProcessResult(['pdfcpu', 'info', '-u', 'mm', '-pages', '1-', $tmp], '', '', 0),
+            'pdfcpu info -u mm -pages 1- ' . $tmp => new ProcessResult(
+                ['pdfcpu', 'info', '-u', 'mm', '-pages', '1-', $tmp],
+                '',
+                '',
+                0,
+            ),
         ]);
 
         $service = new PreflightService(null, $runner);
@@ -82,27 +87,32 @@ TXT;
         file_put_contents($tmp, '%PDF-FAKE');
 
         $pdfcpuOutput = <<<TXT
-Page 1: rot=+0 orientation:portrait
-MediaBox (mm) (0.00, 0.00, 210.00, 297.00) w=210.00 h=297.00
-CropBox (mm) (0.00, 0.00, 210.00, 297.00)
-TrimBox (mm) (3.00, 3.00, 207.00, 294.00)
-BleedBox (mm) (0.00, 0.00, 210.00, 297.00)
-ArtBox (mm) (5.00, 5.00, 200.00, 290.00)
-Page 2: rot=+0 orientation:landscape
-MediaBox (mm) (0.00, 0.00, 297.00, 210.00) w=297.00 h=210.00
-TXT;
+        Page 1: rot=+0 orientation:portrait
+        MediaBox (mm) (0.00, 0.00, 210.00, 297.00) w=210.00 h=297.00
+        CropBox (mm) (0.00, 0.00, 210.00, 297.00)
+        TrimBox (mm) (3.00, 3.00, 207.00, 294.00)
+        BleedBox (mm) (0.00, 0.00, 210.00, 297.00)
+        ArtBox (mm) (5.00, 5.00, 200.00, 290.00)
+        Page 2: rot=+0 orientation:landscape
+        MediaBox (mm) (0.00, 0.00, 297.00, 210.00) w=297.00 h=210.00
+        TXT;
 
         $runner = new FakeProcessRunner([
             'pdfinfo ' . $tmp => new ProcessResult(['pdfinfo', $tmp], 'ok', '', 0),
             'pdffonts ' . $tmp => new ProcessResult(['pdffonts', $tmp], "name\n---", '', 0),
-            'pdfcpu info -u mm -pages 1- ' . $tmp => new ProcessResult(['pdfcpu', 'info', '-u', 'mm', '-pages', '1-', $tmp], $pdfcpuOutput, '', 0),
+            'pdfcpu info -u mm -pages 1- ' . $tmp => new ProcessResult(
+                ['pdfcpu', 'info', '-u', 'mm', '-pages', '1-', $tmp],
+                $pdfcpuOutput,
+                '',
+                0,
+            ),
         ]);
 
         $config = new PreflightConfig(
             allowedDinFormats: ['A4'],
             customWidthMm: 210,
             customHeightMm: 210,
-            customToleranceMm: 2.0
+            customToleranceMm: 2.0,
         );
 
         $service = new PreflightService($config, $runner);

@@ -1,6 +1,6 @@
 <?php
 
-namespace EuerVendor\PdfPreflight;
+namespace Boonkerz\PdfPreflight;
 
 class PageInfo
 {
@@ -9,25 +9,21 @@ class PageInfo
     public float $widthMm;
     public float $heightMm;
 
-    public ?string $dinFormat = null;
+    public null|string $dinFormat = null;
     public bool $matchesAllowedDin = true;
     public bool $matchesCustomFormat = true;
 
-    public ?PageBox $mediaBox = null;
-    public ?PageBox $cropBox  = null;
-    public ?PageBox $trimBox  = null;
-    public ?PageBox $bleedBox = null;
-    public ?PageBox $artBox   = null;
+    public null|PageBox $mediaBox = null;
+    public null|PageBox $cropBox = null;
+    public null|PageBox $trimBox = null;
+    public null|PageBox $bleedBox = null;
+    public null|PageBox $artBox = null;
 
-    public function __construct(
-        int $pageNumber,
-        string $orientation,
-        float $widthMm,
-        float $heightMm
-    ) {
-        $this->pageNumber  = $pageNumber;
+    public function __construct(int $pageNumber, string $orientation, float $widthMm, float $heightMm)
+    {
+        $this->pageNumber = $pageNumber;
         $this->orientation = $orientation;
-        $this->widthMm     = $widthMm;
-        $this->heightMm    = $heightMm;
+        $this->widthMm = $widthMm;
+        $this->heightMm = $heightMm;
     }
 }

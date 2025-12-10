@@ -1,6 +1,6 @@
 <?php
 
-namespace EuerVendor\PdfPreflight;
+namespace Boonkerz\PdfPreflight;
 
 class PageBox
 {
@@ -8,7 +8,6 @@ class PageBox
         public float $llx,
         public float $lly,
         public float $urx,
-        public float $ury
-    ) {
-    }
+        public float $ury,
+    ) {}
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace EuerVendor\PdfPreflight;
+namespace Boonkerz\PdfPreflight;
 
 class PreflightResult
 {

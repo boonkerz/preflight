@@ -1,6 +1,6 @@
 <?php
 
-namespace EuerVendor\PdfPreflight;
+namespace Boonkerz\PdfPreflight;
 
 class PreflightConfig
 {
@@ -16,8 +16,8 @@ class PreflightConfig
      * Optional: Custom-Format in mm (Breite/Höhe) + Toleranz.
      * Wenn widthMm/heightMm null sind, wird kein Custom-Check durchgeführt.
      */
-    public ?float $customWidthMm = null;
-    public ?float $customHeightMm = null;
+    public null|float $customWidthMm = null;
+    public null|float $customHeightMm = null;
     public float $customToleranceMm = 2.0;
 
     /**
@@ -27,15 +27,15 @@ class PreflightConfig
 
     public function __construct(
         array $allowedDinFormats = [],
-        ?float $customWidthMm = null,
-        ?float $customHeightMm = null,
+        null|float $customWidthMm = null,
+        null|float $customHeightMm = null,
         float $customToleranceMm = 2.0,
-        float $dinToleranceMm = 2.0
+        float $dinToleranceMm = 2.0,
     ) {
-        $this->allowedDinFormats  = $allowedDinFormats;
-        $this->customWidthMm      = $customWidthMm;
-        $this->customHeightMm     = $customHeightMm;
-        $this->customToleranceMm  = $customToleranceMm;
-        $this->dinToleranceMm     = $dinToleranceMm;
+        $this->allowedDinFormats = $allowedDinFormats;
+        $this->customWidthMm = $customWidthMm;
+        $this->customHeightMm = $customHeightMm;
+        $this->customToleranceMm = $customToleranceMm;
+        $this->dinToleranceMm = $dinToleranceMm;
     }
 }

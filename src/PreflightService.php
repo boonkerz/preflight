@@ -1,6 +1,6 @@
 <?php
 
-namespace EuerVendor\PdfPreflight;
+namespace Boonkerz\PdfPreflight;
 
 class PreflightService
 {
@@ -21,7 +21,7 @@ class PreflightService
         'A6' => ['w' => 105, 'h' => 148],
     ];
 
-    public function __construct(?PreflightConfig $config = null, ?ProcessRunnerInterface $processRunner = null)
+    public function __construct(null|PreflightConfig $config = null, null|ProcessRunnerInterface $processRunner = null)
     {
         $this->config = $config ?? new PreflightConfig();
         $this->processRunner = $processRunner ?? new SymfonyProcessRunner();
@@ -89,9 +89,7 @@ class PreflightService
     {
         $process = $this->processRunner->run(['pdffonts', $file]);
         if (!$process->isSuccessful()) {
-            throw new \RuntimeException(
-                'pdffonts failed: ' . ($process->errorOutput ?: $process->output)
-            );
+            throw new \RuntimeException('pdffonts failed: ' . ($process->errorOutput ?: $process->output));
         }
 
         $lines = preg_split('/\R/', trim($process->output));
@@ -112,20 +110,20 @@ class PreflightService
                 continue;
             }
 
-            $name     = $cols[0];
-            $type     = $cols[1];
+            $name = $cols[0];
+            $type = $cols[1];
             $encoding = $cols[2] !== '-' ? $cols[2] : null;
             $embedded = ($cols[3] ?? '') === 'yes';
-            $subset   = ($cols[4] ?? '') === 'yes';
-            $unicode  = ($cols[5] ?? '') === 'yes';
+            $subset = ($cols[4] ?? '') === 'yes';
+            $unicode = ($cols[5] ?? '') === 'yes';
 
             $obj = null;
             $gen = null;
             if (isset($cols[6])) {
-                $obj = (int)$cols[6];
+                $obj = (int) $cols[6];
             }
             if (isset($cols[7])) {
-                $gen = (int)$cols[7];
+                $gen = (int) $cols[7];
             }
 
             $fonts[] = new FontInfo(
@@ -136,7 +134,7 @@ class PreflightService
                 subset: $subset,
                 unicode: $unicode,
                 obj: $obj,
-                gen: $gen
+                gen: $gen,
             );
         }
 
@@ -165,9 +163,7 @@ class PreflightService
     {
         $process = $this->processRunner->run(['pdfcpu', 'info', '-u', 'mm', '-pages', '1-', $file]);
         if (!$process->isSuccessful()) {
-            throw new \RuntimeException(
-                'pdfcpu info failed: ' . ($process->errorOutput ?: $process->output)
-            );
+            throw new \RuntimeException('pdfcpu info failed: ' . ($process->errorOutput ?: $process->output));
         }
 
         $pages = [];
@@ -180,7 +176,7 @@ class PreflightService
                     $pages[] = $current;
                 }
 
-                $pageNumber  = (int)$m[1];
+                $pageNumber = (int) $m[1];
                 $orientation = strtolower($m[2]) ?: 'unknown';
 
                 // Platzhalter, echte w/h kommt später aus MediaBox
@@ -188,19 +184,19 @@ class PreflightService
                     pageNumber: $pageNumber,
                     orientation: $orientation,
                     widthMm: 0.0,
-                    heightMm: 0.0
+                    heightMm: 0.0,
                 );
                 continue;
             }
 
-            if (!$current instanceof PageInfo) {
+            if (!($current instanceof PageInfo)) {
                 continue;
             }
 
             // MediaBox (mm) (0.00, 0.00, 210.00, 297.00) w=210.00 h=297.00 ...
             if (preg_match('/MediaBox .*w=([\\d.]+)\\s+h=([\\d.]+)/i', $line, $m)) {
-                $current->widthMm  = (float)$m[1];
-                $current->heightMm = (float)$m[2];
+                $current->widthMm = (float) $m[1];
+                $current->heightMm = (float) $m[2];
                 $box = $this->parseBoxLine($line, 'MediaBox');
                 if ($box) {
                     $current->mediaBox = $box;
@@ -242,7 +238,7 @@ class PreflightService
         return $pages;
     }
 
-    private function parseBoxLine(string $line, string $name): ?PageBox
+    private function parseBoxLine(string $line, string $name): null|PageBox
     {
         // z.B. "MediaBox (mm) (0.00, 0.00, 210.00, 297.00)"
         $pattern = sprintf('/%s.*\\(([-\\d.]+),\\s*([-\\d.]+),\\s*([-\\d.]+),\\s*([-\\d.]+)\\)/', $name);
@@ -251,10 +247,10 @@ class PreflightService
         }
 
         return new PageBox(
-            llx: (float)$m[1],
-            lly: (float)$m[2],
-            urx: (float)$m[3],
-            ury: (float)$m[4]
+            llx: (float) $m[1],
+            lly: (float) $m[2],
+            urx: (float) $m[3],
+            ury: (float) $m[4],
         );
     }
 
@@ -280,7 +276,7 @@ class PreflightService
                 $page->heightMm,
                 $this->config->customWidthMm,
                 $this->config->customHeightMm,
-                $this->config->customToleranceMm
+                $this->config->customToleranceMm,
             );
 
             if ($this->config->customWidthMm !== null && $this->config->customHeightMm !== null) {
@@ -293,7 +289,7 @@ class PreflightService
         $result->allPagesAllowedSize = $allOk;
     }
 
-    private function matchDin(float $widthMm, float $heightMm, float $toleranceMm): ?string
+    private function matchDin(float $widthMm, float $heightMm, float $toleranceMm): null|string
     {
         // Orientierung ignorieren: kurze Seite = w, lange Seite = h
         $w = min($widthMm, $heightMm);
@@ -314,16 +310,16 @@ class PreflightService
     private function matchesCustomFormat(
         float $widthMm,
         float $heightMm,
-        ?float $targetW,
-        ?float $targetH,
-        float $toleranceMm
+        null|float $targetW,
+        null|float $targetH,
+        float $toleranceMm,
     ): bool {
         if ($targetW === null || $targetH === null) {
             return true; // kein Custom-Check gewünscht
         }
 
-        $w  = min($widthMm, $heightMm);
-        $h  = max($widthMm, $heightMm);
+        $w = min($widthMm, $heightMm);
+        $h = max($widthMm, $heightMm);
         $tw = min($targetW, $targetH);
         $th = max($targetW, $targetH);
 

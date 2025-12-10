@@ -1,5 +1,5 @@
 {
-  "name": "euer-vendor/pdf-preflight",
+  "name": "boonkerz/pdf-preflight",
   "description": "Simple PDF preflight library for printability checks (fonts, format, boxes).",
   "type": "library",
   "require": {
@@ -11,12 +11,12 @@
   },
   "autoload": {
     "psr-4": {
-      "EuerVendor\\PdfPreflight\\": "src/"
+      "Boonkerz\\PdfPreflight\\": "src/"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "EuerVendor\\PdfPreflight\\Tests\\": "tests/"
+      "Boonkerz\\PdfPreflight\\Tests\\": "tests/"
     }
   }
 }

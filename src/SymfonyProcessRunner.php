@@ -1,6 +1,6 @@
 <?php
 
-namespace EuerVendor\PdfPreflight;
+namespace Boonkerz\PdfPreflight;
 
 use Symfony\Component\Process\Process;
 
@@ -15,7 +15,7 @@ class SymfonyProcessRunner implements ProcessRunnerInterface
             command: $command,
             output: $process->getOutput(),
             errorOutput: $process->getErrorOutput(),
-            exitCode: $process->getExitCode() ?? 1
+            exitCode: $process->getExitCode() ?? 1,
         );
     }
 }

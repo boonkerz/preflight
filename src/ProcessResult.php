@@ -1,6 +1,6 @@
 <?php
 
-namespace EuerVendor\PdfPreflight;
+namespace Boonkerz\PdfPreflight;
 
 class ProcessResult
 {
@@ -8,9 +8,8 @@ class ProcessResult
         public array $command,
         public string $output,
         public string $errorOutput,
-        public int $exitCode
-    ) {
-    }
+        public int $exitCode,
+    ) {}
 
     public function isSuccessful(): bool
     {
